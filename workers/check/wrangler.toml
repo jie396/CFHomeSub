@@ -1,1 +1,4 @@
-name = "check"main = "bundle.js"compatibility_date = "2026-05-01"keep_vars = true
+name = "check"
+main = "bundle.js"
+compatibility_date = "2026-05-01"
+keep_vars = true
