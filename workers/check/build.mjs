@@ -5,9 +5,11 @@ const oldSock="socket = connect({ hostname: serverHost, port: serverPort }, { se
 if(!s.includes(oldSock))throw new Error('sstp connect not found');
 s=s.replace(oldSock,'socket = await jpTlsSocket({hostname:serverHost,port:serverPort});');
 const g=s.indexOf('function generateHTML');
-const tls=s.indexOf('const EXT_SUPPORTED_VERSIONS');
-if(g<0||tls<g)throw new Error('html strip markers not found '+g+' '+tls);
-s=s.slice(0,g)+'function generateHTML(x){return "check ok";}\n'+s.slice(tls);
+const he=s.indexOf('</html>',g);
+const tls=s.indexOf('\nconst ',he);
+console.log('markers',g,he,tls,s.slice(tls,tls+120));
+if(g<0||he<g||tls<he)throw new Error('html strip markers not found');
+s=s.slice(0,g)+'function generateHTML(x){return "check ok";}\n'+s.slice(tls+1);
 const a=s.indexOf('export default {');
 if(a<0)throw new Error('export not found');
 s=s.slice(0,a)+jp+'\n'+s.slice(a);
