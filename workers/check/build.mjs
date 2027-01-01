@@ -7,7 +7,7 @@ s=s.replace(oldSock,'socket = await jpTlsSocket({hostname:serverHost,port:server
 const a=s.indexOf('export default {');
 if(a<0)throw new Error('export not found');
 s=s.slice(0,a)+jp+'\n'+s.slice(a);
-const h='async fetch(request, env) {';
+const h='async fetch(request, env, ctx) {';
 if(!s.includes(h))throw new Error('fetch not found');
 s=s.replace(h,h+' const __jp=await jpHandle(request,env); if(__jp) return __jp;');
 writeFileSync('bundle.js',s);
