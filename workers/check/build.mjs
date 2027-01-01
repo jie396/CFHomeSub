@@ -18,3 +18,6 @@ if(!s.includes(h))throw new Error('fetch not found');
 s=s.replace(h,h+" try{const __jp=await jpHandle(request,env); if(__jp) return __jp;}catch(e){return new Response('JPERR '+(e&&e.stack||e),{status:500});}");
 writeFileSync('bundle.js',s);
 console.log('built',s.length);
+
+writeFileSync('wrangler.toml',['name = "check"','main = "bundle.js"','compatibility_date = "2026-05-01"','keep_vars = true',''].join(String.fromCharCode(10)));
+
