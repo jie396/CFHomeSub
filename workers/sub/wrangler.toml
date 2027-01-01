@@ -1,11 +1,18 @@
-name = "cfhomesub-sub"
+name = "sub"
 main = "_worker.js"
 compatibility_date = "2025-11-04"
 keep_vars = true
 
 [[kv_namespaces]]
 binding = "KV"
-id = "00000000000000000000000000000000"
-# URnetwork 家宽线巡逻：每 30 分钟探活，状态在 /admin/ur 查看（没填 UR 线时自动跳过）
+id = "dc29aeeec9fa408da7c82215d06ca302"
+
 [triggers]
 crons = ["*/30 * * * *"]
+
+
+
+
+
+
+
