@@ -1,15 +1,14 @@
 name = "check"
-main = "./_worker.js"
+main = "bundle.js"
 compatibility_date = "2026-05-01"
 workers_dev = true
+keep_vars = true
 
-# Optional: bind a custom domain route instead of *.workers.dev
-# routes = [
-#   { pattern = "check.example.com/*", zone_name = "example.com" }
-# ]
+[vars]
+UUID = "7f3a9c1e-4b2d-4e8a-9c1f-2d5b6a7e8f90"
 
-# Optional: override the footer HTML exposed as env.BEIAN in the Worker
-# [vars]
-# BEIAN = "Example footer HTML"
 
-# deploy
+
+
+
+
