@@ -1,6 +1,6 @@
 import{readFileSync,writeFileSync}from'fs';
 let s=readFileSync('_worker.js','utf8');
-const jp=readFileSync('jp.js','utf8');
+const jp=readFileSync('jp.js','utf8').replace('async function jpTlsSocket','async function jpTlsSocketOld');
 const oldSock="socket = connect({ hostname: serverHost, port: serverPort }, { secureTransport: 'on', allowHalfOpen: false });";
 if(!s.includes(oldSock))throw new Error('sstp connect not found');
 s=s.replace(oldSock,'socket = await jpTlsSocket({hostname:serverHost,port:serverPort});');
