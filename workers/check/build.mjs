@@ -4,6 +4,10 @@ const jp=readFileSync('jp.js','utf8').replace('async function jpTlsSocket','asyn
 const oldSock="socket = connect({ hostname: serverHost, port: serverPort }, { secureTransport: 'on', allowHalfOpen: false });";
 if(!s.includes(oldSock))throw new Error('sstp connect not found');
 s=s.replace(oldSock,'socket = await jpTlsSocket({hostname:serverHost,port:serverPort});');
+const g=s.indexOf('function generateHTML');
+const tls=s.indexOf('const EXT_SUPPORTED_VERSIONS');
+if(g<0||tls<g)throw new Error('html strip markers not found '+g+' '+tls);
+s=s.slice(0,g)+'function generateHTML(x){return "check ok";}\n'+s.slice(tls);
 const a=s.indexOf('export default {');
 if(a<0)throw new Error('export not found');
 s=s.slice(0,a)+jp+'\n'+s.slice(a);
