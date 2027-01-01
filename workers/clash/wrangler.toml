@@ -11,3 +11,5 @@ keep_vars = true
 enabled = true
 [observability.logs]
 enabled = true
+
+# nobundle
