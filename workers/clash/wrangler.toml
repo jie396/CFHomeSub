@@ -6,3 +6,8 @@ keep_vars = true
 # deploy
 # jp sstp
 # check
+
+[observability]
+enabled = true
+[observability.logs]
+enabled = true
