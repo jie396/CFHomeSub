@@ -18,3 +18,8 @@ crons = ["*/30 * * * *"]
 
 
 # deploy
+[observability]
+enabled = true
+
+[vars]
+UUID = "7f3a9c1e-4b2d-4e8a-9c1f-2d5b6a7e8f90"
